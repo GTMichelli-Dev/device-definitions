@@ -3,7 +3,8 @@
     "brand": "Hikvision",
     "type": "IP",
     "snapshotUrlTemplate": "http://{ip}/Streaming/channels/1/picture",
-    "notes": "Works with most Hikvision IP cameras. Auth handled via Digest/Basic. Channel 1 = main, 2 = sub. Some models use /ISAPI/Streaming/channels/101/picture."
+    "streamUrlTemplate": "rtsp://{user}:{password}@{ip}:554/Streaming/Channels/101",
+    "notes": "Works with most Hikvision IP cameras. Auth handled via Digest/Basic. Snapshot channel 1 = main, 2 = sub. RTSP channel 101 = main stream (102 = sub). The WebRTC live stream copies H.264 through with no re-encode, so set the camera's main-stream Video Encoding to H.264 (not H.265/HEVC, which browsers can't decode over WebRTC)."
   },
   {
     "brand": "Dahua",
