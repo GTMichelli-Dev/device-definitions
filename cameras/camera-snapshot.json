@@ -69,13 +69,13 @@
   {
     "brand": "USB Camera (Windows)",
     "type": "USB",
-    "captureCommandTemplate": "ffmpeg -f dshow -i video=\"{deviceName}\" -frames:v 1 -y",
+    "captureCommandTemplate": "ffmpeg -f dshow -i video=\"{deviceName}\" -frames:v 1 -update 1 -y",
     "notes": "Requires ffmpeg installed. Find device name with: ffmpeg -list_devices true -f dshow -i dummy"
   },
   {
-    "brand": "Shitty Camera (Linux)",
+    "brand": "USB Camera (Linux)",
     "type": "USB",
-    "captureCommandTemplate": "ffmpeg -f v4l2 -i {deviceName} -frames:v 1 -y",
-    "notes": "Requires ffmpeg installed. Device is typically /dev/video0. List with: v4l2-ctl --list-devices"
+    "captureCommandTemplate": "ffmpeg -f v4l2 -i {deviceName} -frames:v 1 -update 1 -y",
+    "notes": "Requires ffmpeg installed. Device is typically /dev/video0 (find with: v4l2-ctl --list-devices — pick the first node under the USB camera, not the bcm2835/rpi platform nodes). -update 1 silences the ffmpeg 7.1+ single-image warning."
   }
 ]
