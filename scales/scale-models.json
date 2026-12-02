@@ -244,6 +244,15 @@
     "type": "TCP",
     "defaultPort": 1701,
     "protocol": "SDS",
+    "sdsFields": {
+      "gross": "wt0101",
+      "units": "wt0103",
+      "motion": "wx0131",
+      "centerOfZero": "wx0132",
+      "overCapacity": "wx0133",
+      "underZero": "wx0134",
+      "zero": "wc0104"
+    },
     "sdsSharedDataName": "Weight.Net",
     "weightRegex": "([+-]?\\d+\\.?\\d*)",
     "notes": "Mettler Toledo Shared Data Services (SDS) protocol. Connects to InTouch or IND terminals running SDS server on port 1701. Subscribe to shared data items like 'Weight.Net', 'Weight.Gross', 'Weight.Tare'. Requires MT-SICS or SDS client implementation."
