@@ -244,6 +244,7 @@
     "type": "TCP",
     "defaultPort": 1701,
     "protocol": "SDS",
+    "requiresLogin": true,
     "sdsFields": {
       "gross": "wt0101",
       "units": "wt0103",
@@ -253,8 +254,8 @@
       "underZero": "wx0134",
       "zero": "wc0104"
     },
-    "sdsSharedDataName": "Weight.Net",
-    "weightRegex": "([+-]?\\d+\\.?\\d*)",
-    "notes": "Mettler Toledo Shared Data Services (SDS) protocol. Connects to InTouch or IND terminals running SDS server on port 1701. Subscribe to shared data items like 'Weight.Net', 'Weight.Gross', 'Weight.Tare'. Requires MT-SICS or SDS client implementation."
+    "responseFormat": "read <field> <field> ... -> 00R<seq>~<value>~<value>~ (00 = success, 99 = failure)",
+    "responseExample": "00R003~ 17.08~lb~",
+    "notes": "Mettler Toledo IND700 (and IND560 / IND570 / IND780) terminals via the Shared Data Server, TCP 1701. The service logs in with the terminal user/password set on the scale (user <name> -> 12 Access OK or 51 Enter Password; pass <password>); with no user set it logs in as admin, then anonymous (scale reader 1.6.1+), since the terminal refuses reads before any login. It keeps the session open and polls wt0101 (displayed gross weight) and wt0103 (units) every poll interval. Zero writes wc0104=1 (pushbutton zero), which needs a user with Operator write access or above. Status comes from wx0131 Motion, wx0132 Center of Zero, wx0133 Over Capacity and wx0134 Under Zero (IND570 Shared Data Reference p. 2-6); any non-zero value means on, as digits or a raw byte (scale reader 1.6.2+). A terminal that rejects them (the IND700 reference does not list them) falls back to gross/units only, and the service logs it. A non-numeric gross (dashes when over/under range) is reported as Error. Field instance 01 = scale 1; use wt0201 etc. for scale 2."
   }
 ]
