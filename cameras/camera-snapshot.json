@@ -75,6 +75,14 @@
     "notes": "Uniview uses ISAPI similar to Hikvision. Auth handled via Digest/Basic."
   },
   {
+    "brand": "GeoVision",
+    "type": "IP",
+    "snapshotUrlTemplate": "http://{ip}/GetSnapshot",
+    "streamUrlTemplate": "rtsp://{user}:{password}@{ip}:554/profile1",
+    "rtspUrlTemplate": "rtsp://{user}:{password}@{ip}:554/profile2",
+    "notes": "Current GeoVision IP and PTZ cameras (verified on GV-GPTZ4810, firmware V100_2024_11_22). Auth handled via Digest. RTSP on port 554: profile1 = main, profile2 = sub (used for live view), profile3 = third stream. Older GeoVision models use /CH001.sdp on port 8554 instead; set the camera's RtspUrl by hand for those."
+  },
+  {
     "brand": "ONVIF Generic",
     "type": "IP",
     "snapshotUrlTemplate": "http://{ip}/onvif-http/snapshot",
