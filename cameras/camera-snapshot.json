@@ -83,6 +83,14 @@
     "notes": "Current GeoVision IP and PTZ cameras (verified on GV-GPTZ4810, firmware V100_2024_11_22). Auth handled via Digest. RTSP on port 554: profile1 = main, profile2 = sub (used for live view), profile3 = third stream. Older GeoVision models use /CH001.sdp on port 8554 instead; set the camera's RtspUrl by hand for those."
   },
   {
+    "brand": "Luma",
+    "type": "IP",
+    "snapshotUrlTemplate": "http://{ip}/GetSnapshot",
+    "streamUrlTemplate": "rtsp://{user}:{password}@{ip}:554/profile1",
+    "rtspUrlTemplate": "rtsp://{user}:{password}@{ip}:554/profile2",
+    "notes": "Luma Surveillance IP and PTZ cameras (Snap One / OvrC). Same firmware and web interface as current GeoVision cameras, so the same paths: verified on a Luma PTZ. Auth handled via Digest. RTSP on port 554: profile1 = main, profile2 = sub (used for live view). In the camera's Image > Video/Audio, set the sub stream to H264 and Send Snapshot to Main stream for full-resolution ticket photos."
+  },
+  {
     "brand": "ONVIF Generic",
     "type": "IP",
     "snapshotUrlTemplate": "http://{ip}/onvif-http/snapshot",
